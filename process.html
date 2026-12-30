@@ -11,6 +11,16 @@ h2{margin-top:2rem}p,li{max-width:84ch}li{margin-block:.45rem}
 th,td{text-align:left;vertical-align:top;padding:.8rem;border-bottom:1px solid #dde4ee;min-width:9rem}
 td:last-child{min-width:18rem}th{position:sticky;top:0;background:#e8edff}
 code{background:#edf1ff;border-radius:.2rem;padding:.1rem .24rem}pre{white-space:pre-wrap}
+@media(max-width:44rem){
+body{padding:0 12px 30px}main{padding:15px}nav{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;
+background:#f4f6fb;position:sticky;top:0;padding:4px 0;margin:0;z-index:2}nav a{min-height:44px;display:flex;align-items:center;font-size:.95rem}
+html{scroll-padding-top:104px}ol,ul{padding-left:1.15rem}.scroll{max-height:none;overflow:visible}
+table,tbody,tr,td,td:last-child{display:block;width:100%;min-width:0}thead{display:none}
+tr{border:1px solid #dfe4ef;border-radius:.8rem;margin:.75rem 0;background:#f8faff;padding:.4rem .8rem}
+td{padding:.55rem 0;font-size:1rem}td:last-child{border:0}
+td:before{display:block;content:attr(data-column);font-size:.86rem;color:#526383;font-weight:650;margin-bottom:.12rem}
+td a{display:inline-block;padding-block:.3rem}
+}
 </style></head>
 <body><nav><a href="./">Свой адрес</a><a href="./#selected">Квартиры</a>
 <a href="./#audit">Все объявления</a><a href="./#criteria">Критерии</a></nav>
@@ -49,7 +59,7 @@ code{background:#edf1ff;border-radius:.2rem;padding:.1rem .24rem}pre{white-space
 </ol>
 <h3>Полный обход выдачи</h3>
 <ul>
-<li>Сверить в «Ещё фильтры» цену до 30 млн ₽ включительно, 2–3 комнаты, общую площадь от 55 м², «Не первый», «Не последний», «Без апартаментов» и «До метро» пешком. Поле «Ремонт и отделка» можно оставить открытым. Состояние надёжнее оценивать по описанию и ключевым фото.</li>
+<li>Сверить в «Ещё фильтры» цену до 35 млн ₽ включительно, 2–3 комнаты, общую площадь от 55 м², «Не первый», «Не последний», «Без апартаментов» и «До метро» пешком. Поле «Ремонт и отделка» можно оставить открытым. Состояние надёжнее оценивать по описанию и ключевым фото.</li>
 <li>Обрабатывать основную выдачу постранично до конца. Зафиксировать URL поиска, дату, порядок и охват. Карточки после надписи «Сейчас это все объявления по вашему поиску» относятся к рекомендациям. Если смотрим их, делаем это отдельным проходом с повторной проверкой жёстких условий.</li>
 <li>Использовать видимую ссылку «Дальше» через обычный клик. Перед чтением следующей страницы убедиться, что её номер и первый ID изменились. Сверять уникальные ID по всем пройденным страницам, отмечать повторы и изменения счётчика. При остановке записать последнюю проверенную страницу и незакрытый остаток. Никогда не передавать относительный адрес как самостоятельный URL.</li>
 <li>Если переход пропустил страницу, использовать её номер в пагинации. На каждой странице фиксировать ссылки «Ещё … таких же квартир в этом ЖК» и «Посмотреть копии объявления от других продавцов». Раскрывать каждую отдельную группу один раз, исключать рекомендации за границей поиска внутри неё. Считать объединение по полным ID. В группе бывает родительская карточка и уже учтённые публикации с других страниц. Надпись «ещё» не равна числу новых ID. Совпадение в группе копий само по себе не подтверждает дубль квартиры.</li>
@@ -73,7 +83,7 @@ code{background:#edf1ff;border-radius:.2rem;padding:.1rem .24rem}pre{white-space
 <p>При крупном обновлении можно запустить <code>node tools/receive-cards.mjs</code> в корне проекта. Это локальная форма, которая слушает только 127.0.0.1 до 10 минут. Через браузер передавай в неё проверенные поля по ID в виде JSON-объекта по образцу карточки-циан.json без checkedAt. Не передавай контакты, сырые страницы или полные описания. Используй видимую цену квартиры целиком, общую площадь и этаж в формате «3 из 22». Относительную дату обновления публикации привязывай к дню чтения. Для остекления записывай явное утверждение с источником. Закрывай временные вкладки и останавливай форму после передачи.</p>
 <p>Выполни <code>node tools/import-cards.mjs пачка-*.json</code> только по файлам этого запуска. Сверь ID и число записей с обходом. У архива параметров и основной выдачи отдельные даты. Сохрани проверенные пачки в подпапку с датой, чтобы в следующий раз не смешать их со свежими. Для точечных изменений применяй порядок из раздела 2.</p>
 <p>Сохраняй цену предложения в <code>цены-циан.json</code> через <code>node tools/price-history.mjs --update</code> после успешного полного обхода и до замены предыдущих источников. Рендер пульта тоже обновляет историю после полного обхода. Проверь <code>node tools/price-history.mjs --check</code>. Сравнивай цены только по одному ID. Для снятого объявления не добавляй цену 0. Отмечай даты наших замеров, изменения от первого и последнюю смену цены. Дата обновления публикации не доказывает изменения цены.</p>
-<p>Сравнивай ₽/м² отдельно с точечными аналогами и с медианой по станции от трёх других подходящих квартир. Вторая выборка ограничена 30 млн ₽. Указывай станцию, число аналогов, их ссылки и площадь ±15%, исключай саму квартиру, повторные публикации, доли и неподходящие предложения по tools/market.mjs. Не называй этот ориентир рыночной стоимостью или ценой сделок. Для оценки без потолка нужен отдельный поиск сопоставимых предложений по правилам «Агент оценки.md».</p>
+<p>Сравнивай ₽/м² отдельно с точечными аналогами и с медианой по станции от трёх других подходящих квартир. Вторая выборка ограничена 35 млн ₽. Указывай станцию, число аналогов, их ссылки и площадь ±15%, исключай саму квартиру, повторные публикации, доли и неподходящие предложения по tools/market.mjs. Не называй этот ориентир рыночной стоимостью или ценой сделок. Для оценки без потолка нужен отдельный поиск сопоставимых предложений по правилам «Агент оценки.md».</p>
 <h2>2. Полные карточки</h2>
 <p>С 30.12.2026 у каждой квартиры фиксируй одинаковые сведения. Проверь размер кухни по полю, описанию и плану. Гарнитур и плиту различай по фото. Укажи отделку, тип санузла, балкон или лоджию, подтверждение остекления и наличие грузового лифта. Фраза «стеклопакеты в квартире» не подтверждает остекление балкона. Если стёкла видны на фото, запиши номер кадра, дату и источник. Для новых полезных кандидатов проверь и балкон при наличии фото. При противоречии фиксируй обе версии и вопрос. Проверь сортировку по кухне, сочетания фильтров и разбивку из шести разделов в пульте.</p>
 <p>Для повторяемой сверки используй <a href="./#audit">карточки-циан.json</a>. При поступлении новой пачки не заменяй файл целиком. Сверяй ID ссылки с открытой квартирой. Захватывай только видимые строки нужных разделов, без контактов, текста страницы и соседних объявлений. Собирай по одному объекту на ID, каждый раздел передавай массивом строк вида «название», «значение». Названия и значения можно передать одной строкой через пробел.</p>
@@ -133,24 +143,24 @@ code{background:#edf1ff;border-radius:.2rem;padding:.1rem .24rem}pre{white-space
 </thead>
 <tbody>
 <tr>
-<td>Ленинский проспект</td>
-<td style="text-align: right;">35 мин</td>
-<td>Калужско-Рижская → Кольцевая. <a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt" rel="noopener noreferrer">Яндекс Карты</a></td>
+<td data-column="Станция">Ленинский проспект</td>
+<td data-column="Время до офиса" style="text-align: right;">35 мин</td>
+<td data-column="Маршрут">Калужско-Рижская → Кольцевая. <a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt" rel="noopener noreferrer">Яндекс Карты</a></td>
 </tr>
 <tr>
-<td>Академическая</td>
-<td style="text-align: right;">38 мин</td>
-<td>Калужско-Рижская → Кольцевая. <a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%90%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt" rel="noopener noreferrer">Яндекс Карты</a></td>
+<td data-column="Станция">Академическая</td>
+<td data-column="Время до офиса" style="text-align: right;">38 мин</td>
+<td data-column="Маршрут">Калужско-Рижская → Кольцевая. <a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%90%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt" rel="noopener noreferrer">Яндекс Карты</a></td>
 </tr>
 <tr>
-<td>Профсоюзная</td>
-<td style="text-align: right;">40 мин</td>
-<td>Калужско-Рижская → Кольцевая. <a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9F%D1%80%D0%BE%D1%84%D1%81%D0%BE%D1%8E%D0%B7%D0%BD%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt" rel="noopener noreferrer">Яндекс Карты</a></td>
+<td data-column="Станция">Профсоюзная</td>
+<td data-column="Время до офиса" style="text-align: right;">40 мин</td>
+<td data-column="Маршрут">Калужско-Рижская → Кольцевая. <a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9F%D1%80%D0%BE%D1%84%D1%81%D0%BE%D1%8E%D0%B7%D0%BD%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt" rel="noopener noreferrer">Яндекс Карты</a></td>
 </tr>
 <tr>
-<td>Вавиловская</td>
-<td style="text-align: right;">47 мин</td>
-<td>Троицкая → Калужско-Рижская → Кольцевая. У сильных квартир здесь проверять точный маршрут даже при коротком пешем подходе. <a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%B0%D0%B2%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt" rel="noopener noreferrer">Яндекс Карты</a></td>
+<td data-column="Станция">Вавиловская</td>
+<td data-column="Время до офиса" style="text-align: right;">47 мин</td>
+<td data-column="Маршрут">Троицкая → Калужско-Рижская → Кольцевая. У сильных квартир здесь проверять точный маршрут даже при коротком пешем подходе. <a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%B0%D0%B2%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt" rel="noopener noreferrer">Яндекс Карты</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -166,76 +176,76 @@ code{background:#edf1ff;border-radius:.2rem;padding:.1rem .24rem}pre{white-space
 </thead>
 <tbody>
 <tr>
-<td><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%A8%D0%B0%D0%B1%D0%BE%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Шаболовская</a></td>
-<td style="text-align: right;">29 мин</td>
-<td style="text-align: right;">3 мин</td>
-<td>Калужско-Рижская → Кольцевая</td>
+<td data-column="Точка старта"><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%A8%D0%B0%D0%B1%D0%BE%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Шаболовская</a></td>
+<td data-column="До офиса" style="text-align: right;">29 мин</td>
+<td data-column="Первый пеший участок" style="text-align: right;">3 мин</td>
+<td data-column="Линии">Калужско-Рижская → Кольцевая</td>
 </tr>
 <tr>
-<td><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9F%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C%20%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Площадь Гагарина</a></td>
-<td style="text-align: right;">34 мин</td>
-<td style="text-align: right;">4 мин</td>
-<td>Калужско-Рижская → Кольцевая</td>
+<td data-column="Точка старта"><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9F%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C%20%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Площадь Гагарина</a></td>
+<td data-column="До офиса" style="text-align: right;">34 мин</td>
+<td data-column="Первый пеший участок" style="text-align: right;">4 мин</td>
+<td data-column="Линии">Калужско-Рижская → Кольцевая</td>
 </tr>
 <tr>
-<td><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9B%D0%BE%D0%BC%D0%BE%D0%BD%D0%BE%D1%81%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Ломоносовский проспект</a></td>
-<td style="text-align: right;">38 мин</td>
-<td style="text-align: right;">3 мин</td>
-<td>Солнцевская → Арбатско-Покровская → Кольцевая</td>
+<td data-column="Точка старта"><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9B%D0%BE%D0%BC%D0%BE%D0%BD%D0%BE%D1%81%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Ломоносовский проспект</a></td>
+<td data-column="До офиса" style="text-align: right;">38 мин</td>
+<td data-column="Первый пеший участок" style="text-align: right;">3 мин</td>
+<td data-column="Линии">Солнцевская → Арбатско-Покровская → Кольцевая</td>
 </tr>
 <tr>
-<td><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9D%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%A7%D0%B5%D1%80%D1%91%D0%BC%D1%83%D1%88%D0%BA%D0%B8~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Новые Черёмушки</a></td>
-<td style="text-align: right;">39 мин</td>
-<td style="text-align: right;">3 мин</td>
-<td>Калужско-Рижская → Кольцевая</td>
+<td data-column="Точка старта"><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9D%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%A7%D0%B5%D1%80%D1%91%D0%BC%D1%83%D1%88%D0%BA%D0%B8~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Новые Черёмушки</a></td>
+<td data-column="До офиса" style="text-align: right;">39 мин</td>
+<td data-column="Первый пеший участок" style="text-align: right;">3 мин</td>
+<td data-column="Линии">Калужско-Рижская → Кольцевая</td>
 </tr>
 <tr>
-<td><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9A%D1%80%D1%8B%D0%BC%D1%81%D0%BA%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Крымская</a></td>
-<td style="text-align: right;">41 мин</td>
-<td style="text-align: right;">1 мин</td>
-<td>МЦК → Калужско-Рижская → Кольцевая</td>
+<td data-column="Точка старта"><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9A%D1%80%D1%8B%D0%BC%D1%81%D0%BA%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Крымская</a></td>
+<td data-column="До офиса" style="text-align: right;">41 мин</td>
+<td data-column="Первый пеший участок" style="text-align: right;">1 мин</td>
+<td data-column="Линии">МЦК → Калужско-Рижская → Кольцевая</td>
 </tr>
 <tr>
-<td><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%A0%D0%B0%D0%BC%D0%B5%D0%BD%D0%BA%D0%B8~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Раменки</a></td>
-<td style="text-align: right;">41 мин</td>
-<td style="text-align: right;">4 мин</td>
-<td>Солнцевская → Арбатско-Покровская → Кольцевая</td>
+<td data-column="Точка старта"><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%A0%D0%B0%D0%BC%D0%B5%D0%BD%D0%BA%D0%B8~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Раменки</a></td>
+<td data-column="До офиса" style="text-align: right;">41 мин</td>
+<td data-column="Первый пеший участок" style="text-align: right;">4 мин</td>
+<td data-column="Линии">Солнцевская → Арбатско-Покровская → Кольцевая</td>
 </tr>
 <tr>
-<td><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D1%86%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Воронцовская</a></td>
-<td style="text-align: right;">43 мин</td>
-<td style="text-align: right;">4 мин</td>
-<td>Калужско-Рижская → Кольцевая</td>
+<td data-column="Точка старта"><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D1%86%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Воронцовская</a></td>
+<td data-column="До офиса" style="text-align: right;">43 мин</td>
+<td data-column="Первый пеший участок" style="text-align: right;">4 мин</td>
+<td data-column="Линии">Калужско-Рижская → Кольцевая</td>
 </tr>
 <tr>
-<td><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9C%D0%B8%D1%87%D1%83%D1%80%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Мичуринский проспект</a></td>
-<td style="text-align: right;">43 мин</td>
-<td style="text-align: right;">3 мин</td>
-<td>Солнцевская → Арбатско-Покровская → Кольцевая</td>
+<td data-column="Точка старта"><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9C%D0%B8%D1%87%D1%83%D1%80%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Мичуринский проспект</a></td>
+<td data-column="До офиса" style="text-align: right;">43 мин</td>
+<td data-column="Первый пеший участок" style="text-align: right;">3 мин</td>
+<td data-column="Линии">Солнцевская → Арбатско-Покровская → Кольцевая</td>
 </tr>
 <tr>
-<td><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9F%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%92%D0%B5%D1%80%D0%BD%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Проспект Вернадского</a></td>
-<td style="text-align: right;">45 мин</td>
-<td style="text-align: right;">5 мин</td>
-<td>Сокольническая → Кольцевая</td>
+<td data-column="Точка старта"><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9F%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%92%D0%B5%D1%80%D0%BD%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Проспект Вернадского</a></td>
+<td data-column="До офиса" style="text-align: right;">45 мин</td>
+<td data-column="Первый пеший участок" style="text-align: right;">5 мин</td>
+<td data-column="Линии">Сокольническая → Кольцевая</td>
 </tr>
 <tr>
-<td><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%AE%D0%B3%D0%BE-%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Юго-Западная</a></td>
-<td style="text-align: right;">46 мин</td>
-<td style="text-align: right;">3 мин</td>
-<td>Сокольническая → Кольцевая</td>
+<td data-column="Точка старта"><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%AE%D0%B3%D0%BE-%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Юго-Западная</a></td>
+<td data-column="До офиса" style="text-align: right;">46 мин</td>
+<td data-column="Первый пеший участок" style="text-align: right;">3 мин</td>
+<td data-column="Линии">Сокольническая → Кольцевая</td>
 </tr>
 <tr>
-<td><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D1%81%D0%BA%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Новаторская</a></td>
-<td style="text-align: right;">47 мин</td>
-<td style="text-align: right;">3 мин</td>
-<td>Троицкая → Калужско-Рижская → Кольцевая</td>
+<td data-column="Точка старта"><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D1%81%D0%BA%D0%B0%D1%8F~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Новаторская</a></td>
+<td data-column="До офиса" style="text-align: right;">47 мин</td>
+<td data-column="Первый пеший участок" style="text-align: right;">3 мин</td>
+<td data-column="Линии">Троицкая → Калужско-Рижская → Кольцевая</td>
 </tr>
 <tr>
-<td><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%A2%D1%80%D0%BE%D0%BF%D0%B0%D1%80%D1%91%D0%B2%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Тропарёво</a></td>
-<td style="text-align: right;">49 мин</td>
-<td style="text-align: right;">3 мин</td>
-<td>Сокольническая → Кольцевая</td>
+<td data-column="Точка старта"><a href="https://yandex.ru/maps/213/moscow/?mode=routes&amp;rtext=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%A2%D1%80%D0%BE%D0%BF%D0%B0%D1%80%D1%91%D0%B2%D0%BE~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D1%80%D1%83%D0%B7%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%92%D0%B0%D0%BB%2C%207&amp;rtt=mt&amp;routes%5BavoidTypes%5D=bus%2Ctramway%2Ctrolleybus%2Cminibus%2Crailway&amp;routes%5BtimeDependent%5D%5Btime%5D=2027-01-12T09%3A00%3A00&amp;routes%5BtimeDependent%5D%5Btype%5D=departure" rel="noopener noreferrer">Тропарёво</a></td>
+<td data-column="До офиса" style="text-align: right;">49 мин</td>
+<td data-column="Первый пеший участок" style="text-align: right;">3 мин</td>
+<td data-column="Линии">Сокольническая → Кольцевая</td>
 </tr>
 </tbody>
 </table></div>
