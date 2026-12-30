@@ -42,7 +42,7 @@ h1{font-size:1.75rem;letter-spacing:-.04em;margin:0}p{margin:.8rem 0 0}
   document.write(html);
   document.close();
   for (const a of document.querySelectorAll('a[href]')) {
-    if (a.origin !== location.origin) continue;
+    if (a.origin !== location.origin || a.hash.startsWith('#k=')) continue;
     const dest = a.getAttribute('href').split('#')[0];
     const id = a.hash.slice(1);
     if (id === 'budget') a.dataset.jump = id;
