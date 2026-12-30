@@ -13,7 +13,7 @@ h1{font-size:1.75rem;letter-spacing:-.04em;margin:0}p{margin:.8rem 0 0}
 <body><main><h1>Свой адрес</h1><p role="status">Откройте полную ссылку, которую вам прислали. Для просмотра нужна часть ссылки после знака #.</p>
 <noscript>Включите JavaScript в браузере.</noscript></main>
 <script>
-(async () => {
+window.addEventListener('load', async () => {
   const status = document.querySelector('[role=status]');
   const token = new URLSearchParams(location.hash.slice(1)).get('k');
   if (!token) {
@@ -63,5 +63,5 @@ h1{font-size:1.75rem;letter-spacing:-.04em;margin:0}p{margin:.8rem 0 0}
     }
   });
   position();
-})();
+}, {once:true});
 </script></body></html>
